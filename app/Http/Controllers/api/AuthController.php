@@ -18,11 +18,9 @@ class AuthController extends Controller
     {
         $credentials = request(['email', 'password']);
 
-        if (! $token = auth()->attempt($credentials)) {
-            return response()->json(['error' => 'Unauthorized'], 401);
-        }
+        $token = auth()->claims(auth()->user()->toArray())->attempt($credentials);
 
-        return $this->respondWithToken($token);
+        return response()->json(['token' => $token]);
     }
 
     /**
